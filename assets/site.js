@@ -1,0 +1,149 @@
+// DocVille Medical Centre concept. Nothing on these pages sends, dials or stores anything.
+const TOAST_MS = 4000;
+const OPENS = 8;
+const CLOSES = 20;
+const HOLIDAYS_SHOWN = 4;
+
+const BRANCHES = {
+  mbare: { where: 'Mbare National, No. 2 Sixth Street', cards: 'Debit cards', sameHoursOnHolidays: false },
+  'haig-park': { where: 'Haig Park, No. 5, 58th Crescent', cards: 'Debit and credit cards', sameHoursOnHolidays: true },
+};
+const TIMES = {
+  morning: { label: 'Morning, 8 to 12', ends: 12 },
+  afternoon: { label: 'Afternoon, 12 to 5', ends: 17 },
+  evening: { label: 'Evening, 5 to 8', ends: CLOSES },
+};
+// Zimbabwe's public holidays. When one falls on a Sunday, the Monday is a holiday too. Add 2028 before the end of 2027.
+const HOLIDAYS = [
+  ['2026-12-25', 'Christmas Day'], ['2026-12-26', 'Boxing Day'],
+  ['2027-01-01', 'New Year’s Day'], ['2027-02-21', 'National Youth Day'], ['2027-02-22', 'Youth Day holiday'],
+  ['2027-03-26', 'Good Friday'], ['2027-03-27', 'Easter Saturday'], ['2027-03-28', 'Easter Sunday'], ['2027-03-29', 'Easter Monday'],
+  ['2027-04-18', 'Independence Day'], ['2027-04-19', 'Independence holiday'], ['2027-05-01', 'Workers’ Day'], ['2027-05-25', 'Africa Day'],
+  ['2027-08-09', 'Heroes’ Day'], ['2027-08-10', 'Defence Forces Day'], ['2027-12-22', 'Unity Day'],
+  ['2027-12-25', 'Christmas Day'], ['2027-12-26', 'Boxing Day'], ['2027-12-27', 'Boxing Day holiday'],
+];
+
+const $ = (id) => document.getElementById(id);
+const chosen = (name) => document.querySelector(`input[name="${name}"]:checked`);
+const isHoliday = (date) => HOLIDAYS.some(([day]) => day === date);
+const dayText = (date, style) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', { ...style, timeZone: 'UTC' });
+
+function harareNow() {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Africa/Harare', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date());
+  const get = (type) => parts.find((part) => part.type === type).value;
+  return { date: `${get('year')}-${get('month')}-${get('day')}`, hour: Number(get('hour')) };
+}
+
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').classList.add('is-on');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => $('toast').classList.remove('is-on'), TOAST_MS);
+}
+
+function statusFor(branch) {
+  const { date, hour } = harareNow();
+  if (isHoliday(date) && !branch.sameHoursOnHolidays) return { isOpen: false, text: 'Public holiday today, please call first' };
+  if (hour < OPENS) return { isOpen: false, text: 'Closed now. Opens today at 8 am' };
+  if (hour >= CLOSES) return { isOpen: false, text: 'Closed now. Opens at 8 am' };
+  return { isOpen: true, text: 'Open now, until 8 pm' };
+}
+
+function showStatuses() {
+  document.querySelectorAll('[data-status]').forEach((line) => {
+    const { isOpen, text } = statusFor(BRANCHES[line.dataset.status]);
+    line.textContent = text;
+    line.classList.toggle('is-open', isOpen);
+  });
+}
+
+function setUpCurtains() {
+  document.querySelectorAll('.curtain').forEach((curtain) => {
+    curtain.addEventListener('click', () => {
+      const isOpen = curtain.closest('.bay').classList.toggle('is-open');
+      curtain.setAttribute('aria-expanded', String(isOpen));
+    });
+  });
+}
+
+function showHolidays() {
+  const today = harareNow().date;
+  const next = HOLIDAYS.filter(([date]) => date >= today).slice(0, HOLIDAYS_SHOWN);
+  $('holidays').replaceChildren(...next.map(([date, name]) => {
+    const item = document.createElement('li');
+    const add = (tag, text) => item.appendChild(Object.assign(document.createElement(tag), { textContent: text }));
+    add('b', dayText(date, { day: 'numeric', month: 'short' }));
+    add('span', name);
+    add('i', date === today ? 'Today, 8 am to 8 pm' : '8 am to 8 pm');
+    return item;
+  }));
+}
+
+function visitError(date, time) {
+  const now = harareNow();
+  if (!date) return 'Please choose a day.';
+  if (date < now.date) return 'That day has passed. Please choose another.';
+  if (date === now.date && now.hour >= TIMES[time].ends) return 'That time has passed today. Please choose a later time or another day.';
+  return '';
+}
+
+function holidayNote(date, branch) {
+  if (!isHoliday(date)) return '';
+  return branch.sameHoursOnHolidays ? 'This is a public holiday. Haig Park is open 8 am to 8 pm.' : 'This is a public holiday. Please call Mbare National first.';
+}
+
+function updateCard() {
+  const date = $('date').value;
+  const time = chosen('time').value;
+  const branch = BRANCHES[chosen('branch').value];
+  const isPast = date && date < harareNow().date;
+  $('c-where').textContent = branch.where;
+  $('c-cards').textContent = branch.cards;
+  $('c-for').textContent = chosen('for').nextElementSibling.textContent;
+  $('c-time').textContent = TIMES[time].label;
+  $('c-day').textContent = date && !isPast ? dayText(date, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Choose a day';
+  $('c-note').textContent = isPast ? '' : holidayNote(date, branch);
+  $('c-note').hidden = !$('c-note').textContent;
+  // Typing 2027 passes through the years 0002, 0020 and 0202, so wait for all four digits before judging the day.
+  if (date >= '1000') $('date-error').textContent = visitError(date, time);
+}
+
+function chooseFromLink(name) {
+  const wanted = new URLSearchParams(location.search).get(name);
+  const match = [...document.querySelectorAll(`input[name="${name}"]`)].find((input) => input.value === wanted);
+  if (match) match.checked = true;
+}
+
+function setUpRequest() {
+  chooseFromLink('branch');
+  chooseFromLink('for');
+  $('date').min = harareNow().date;
+  $('request').addEventListener('input', updateCard);
+  $('request').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const error = visitError($('date').value, chosen('time').value);
+    $('date-error').textContent = error;
+    if (error) $('date').focus();
+    toast(error ? 'Demo only. Nothing was sent. Please check the day and time first.' : 'Demo only. Nothing was sent. On the finished site, the branch you chose gets this request.');
+  });
+  updateCard();
+}
+
+function setUpDemoButtons() {
+  const messages = {
+    call: 'Demo only. No call was made. On the finished site, this rings the clinic.',
+    whatsapp: 'Demo only. Nothing was sent. On the finished site, this opens WhatsApp.',
+  };
+  document.querySelectorAll('[data-demo]').forEach((button) => {
+    button.addEventListener('click', () => toast(messages[button.dataset.demo]));
+  });
+}
+
+// One script serves all three pages, so each part starts only where its section exists.
+setUpDemoButtons();
+showStatuses();
+setUpCurtains();
+if ($('holidays')) showHolidays();
+if ($('request')) setUpRequest();

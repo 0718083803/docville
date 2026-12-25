@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-ZW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="format-detection" content="telephone=no">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'">
+<title>Visit: DocVille Medical Centre (design concept)</title>
+<meta name="description" content="Ask for a visit at DocVille Medical Centre, and find the Mbare National and Haig Park branches. A design concept, not the official website.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Visit DocVille Medical Centre">
+<meta property="og:description" content="A website design concept by Brandon Sande. Not the official website.">
+<meta property="og:url" content="https://0718083803.github.io/docville/visit.html">
+<meta property="og:image" content="https://0718083803.github.io/docville/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two royal-blue clinic curtains on a rail, one for Mbare National and one for Haig Park">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#eff0ec">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside class="concept" aria-label="About this page">Design concept by Brandon Sande. Not the official website.</aside>
+
+<header class="top">
+  <a class="top__name" href="index.html">DocVille <span>Medical Centre</span></a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="services.html">What we offer</a>
+    <a href="visit.html" aria-current="page">Visit</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="ask" id="ask" aria-labelledby="ask-title">
+    <form id="request" autocomplete="off" novalidate>
+      <h1 id="ask-title">Ask for a visit</h1>
+      <fieldset class="pick pick--branch">
+        <legend>Which branch?</legend>
+          <label><input type="radio" name="branch" value="mbare" checked><span>Mbare National</span></label>
+          <label><input type="radio" name="branch" value="haig-park"><span>Haig Park</span></label>
+      </fieldset>
+      <fieldset class="pick">
+        <legend>What for?</legend>
+          <label><input type="radio" name="for" value="consultation" checked><span>Consultation</span></label>
+          <label><input type="radio" name="for" value="ultrasound"><span>Ultrasound</span></label>
+          <label><input type="radio" name="for" value="laboratory"><span>Lab tests</span></label>
+          <label><input type="radio" name="for" value="travel"><span>Travel or medical exam</span></label>
+      </fieldset>
+      <label class="field" for="date">Which day?</label>
+      <input type="date" id="date" aria-describedby="date-error">
+      <fieldset class="pick">
+        <legend>What time suits you?</legend>
+          <label><input type="radio" name="time" value="morning" checked><span>Morning, 8 to 12</span></label>
+          <label><input type="radio" name="time" value="afternoon"><span>Afternoon, 12 to 5</span></label>
+          <label><input type="radio" name="time" value="evening"><span>Evening, 5 to 8</span></label>
+      </fieldset>
+      <p class="error" id="date-error" role="alert"></p>
+      <p class="ask__urgent">Is it an emergency? Do not wait for a reply here. <a href="#lines">Call the clinic</a>.</p>
+    </form>
+
+    <div class="card">
+      <h2>Your visit</h2>
+      <dl>
+        <div><dt>Where</dt><dd id="c-where">Mbare National, No. 2 Sixth Street</dd></div>
+        <div><dt>For</dt><dd id="c-for">Consultation</dd></div>
+        <div><dt>Day</dt><dd id="c-day">Choose a day</dd></div>
+        <div><dt>Time</dt><dd id="c-time">Morning, 8 to 12</dd></div>
+        <div><dt>Cards</dt><dd id="c-cards">Debit cards</dd></div>
+      </dl>
+      <p class="card__note" id="c-note" hidden></p>
+      <div class="actions">
+        <button class="btn btn--blue" type="submit" form="request">Ask for this visit</button>
+        <button class="btn btn--edge" type="button" data-demo="whatsapp">Send on WhatsApp</button>
+      </div>
+      <p>How bookings are answered, and the WhatsApp number: <span class="tbc">[Clinic to confirm]</span></p>
+    </div>
+  </section>
+
+  <section class="branches" id="branches" aria-labelledby="branches-title">
+    <h2 id="branches-title">Find your branch</h2>
+    <div class="branches__pair">
+      <article class="branch" id="mbare">
+        <p class="photo">[Your Mbare National photo here]</p>
+        <div class="branch__words">
+          <h3>Mbare National</h3>
+          <p class="bay__now" data-status="mbare">Open 8 am to 8 pm, every day</p>
+          <dl>
+            <div><dt>Address</dt><dd>No. 2 Sixth Street, Harare</dd></div>
+            <div><dt>Near</dt><dd>Mhlanga Avenue</dd></div>
+            <div><dt>Look for</dt><dd>The red PHARMACY sign in the yard <span class="tbc">[Clinic to confirm]</span></dd></div>
+            <div><dt>Wheelchairs</dt><dd>Parking, entrance and toilet</dd></div>
+          </dl>
+          <a class="btn btn--blue" href="https://www.google.com/maps/search/?api=1&amp;query=DocVille+Medical+Centre+Sixth+Street+Harare" target="_blank" rel="noopener noreferrer">Get directions</a>
+        </div>
+      </article>
+      <article class="branch" id="haig-park">
+        <p class="photo">[Your Haig Park gate photo here]</p>
+        <div class="branch__words">
+          <h3>Haig Park</h3>
+          <p class="bay__now" data-status="haig-park">Open 8 am to 8 pm, every day</p>
+          <dl>
+            <div><dt>Address</dt><dd>No. 5, 58th Crescent, Haig Park, Mabelreign <span class="tbc">[Clinic to confirm: Crescent or Avenue]</span></dd></div>
+            <div><dt>Near</dt><dd>Harare Drive, close to Felsted Road and Roydon Road</dd></div>
+            <div><dt>Look for</dt><dd>The blue and white board behind the hedge</dd></div>
+            <div><dt>Wheelchairs</dt><dd>Parking, entrance, seating and toilet</dd></div>
+          </dl>
+          <a class="btn btn--blue" href="https://www.google.com/maps/search/?api=1&amp;query=DocVille+Medical+Centre+No+5+58th+Avenue+Haig+Park" target="_blank" rel="noopener noreferrer">Get directions</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="lines" id="lines" aria-labelledby="lines-title">
+    <div>
+      <h2 id="lines-title">Call the clinic</h2>
+      <p>8 am to 8 pm, every day. Which line rings where: <span class="tbc">[Clinic to confirm]</span></p>
+    </div>
+    <ul>
+      <li><button type="button" data-demo="call">0773 417 222</button></li>
+      <li><button type="button" data-demo="call">0719 811 432</button></li>
+      <li><button type="button" data-demo="call">0780 666 909</button></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__name">DocVille Medical Centre</p>
+  <p>Mbare National: No. 2 Sixth Street, Harare.</p>
+  <p>Haig Park: No. 5, 58th Crescent, Haig Park, Mabelreign, Harare.</p>
+  <p class="foot__note">Facts come from the clinic’s own board and its two Google listings, checked on 25 December 2026. Photos are free stock images from Unsplash. They do not show this clinic, its staff or its patients.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/site.js"></script>
+</body>
+</html>
