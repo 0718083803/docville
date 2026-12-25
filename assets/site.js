@@ -3,6 +3,7 @@ const TOAST_MS = 4000;
 const OPENS = 8;
 const CLOSES = 20;
 const HOLIDAYS_SHOWN = 4;
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 const BRANCHES = {
   mbare: { where: 'Mbare National, No. 2 Sixth Street', cards: 'Debit cards', sameHoursOnHolidays: false },
@@ -19,13 +20,14 @@ const HOLIDAYS = [
   ['2027-01-01', 'New Year’s Day'], ['2027-02-21', 'National Youth Day'], ['2027-02-22', 'Youth Day holiday'],
   ['2027-03-26', 'Good Friday'], ['2027-03-27', 'Easter Saturday'], ['2027-03-28', 'Easter Sunday'], ['2027-03-29', 'Easter Monday'],
   ['2027-04-18', 'Independence Day'], ['2027-04-19', 'Independence holiday'], ['2027-05-01', 'Workers’ Day'], ['2027-05-25', 'Africa Day'],
-  ['2027-08-09', 'Heroes’ Day'], ['2027-08-10', 'Defence Forces Day'], ['2027-12-22', 'Unity Day'],
+  ['2027-08-09', 'Heroes’ Day'], ['2027-08-10', 'Defence Forces Day'], ['2027-09-15', 'Munhumutapa Day'], ['2027-12-22', 'Unity Day'],
   ['2027-12-25', 'Christmas Day'], ['2027-12-26', 'Boxing Day'], ['2027-12-27', 'Boxing Day holiday'],
 ];
 
 const $ = (id) => document.getElementById(id);
 const chosen = (name) => document.querySelector(`input[name="${name}"]:checked`);
 const isHoliday = (date) => HOLIDAYS.some(([day]) => day === date);
+const dayAfter = (date) => new Date(Date.parse(`${date}T12:00:00Z`) + ONE_DAY_MS).toISOString().slice(0, 10);
 const dayText = (date, style) => new Date(`${date}T12:00:00Z`).toLocaleDateString('en-GB', { ...style, timeZone: 'UTC' });
 
 function harareNow() {
@@ -45,8 +47,10 @@ function toast(message) {
 
 function statusFor(branch) {
   const { date, hour } = harareNow();
-  if (isHoliday(date) && !branch.sameHoursOnHolidays) return { isOpen: false, text: 'Public holiday today, please call first' };
+  const mustCall = (day) => isHoliday(day) && !branch.sameHoursOnHolidays;
+  if (mustCall(date)) return { isOpen: false, text: 'Public holiday today, please call first' };
   if (hour < OPENS) return { isOpen: false, text: 'Closed now. Opens today at 8 am' };
+  if (hour >= CLOSES && mustCall(dayAfter(date))) return { isOpen: false, text: 'Closed now. Public holiday tomorrow, please call first' };
   if (hour >= CLOSES) return { isOpen: false, text: 'Closed now. Opens at 8 am' };
   return { isOpen: true, text: 'Open now, until 8 pm' };
 }
@@ -64,6 +68,7 @@ function setUpCurtains() {
     curtain.addEventListener('click', () => {
       const isOpen = curtain.closest('.bay').classList.toggle('is-open');
       curtain.setAttribute('aria-expanded', String(isOpen));
+      curtain.querySelector('.curtain__pull').textContent = isOpen ? 'Close the curtain' : 'Open the curtain';
     });
   });
 }
@@ -71,14 +76,17 @@ function setUpCurtains() {
 function showHolidays() {
   const today = harareNow().date;
   const next = HOLIDAYS.filter(([date]) => date >= today).slice(0, HOLIDAYS_SHOWN);
-  $('holidays').replaceChildren(...next.map(([date, name]) => {
+  const items = next.map(([date, name]) => {
     const item = document.createElement('li');
     const add = (tag, text) => item.appendChild(Object.assign(document.createElement(tag), { textContent: text }));
     add('b', dayText(date, { day: 'numeric', month: 'short' }));
     add('span', name);
     add('i', date === today ? 'Today, 8 am to 8 pm' : '8 am to 8 pm');
     return item;
-  }));
+  });
+  $('holidays').textContent = '';
+  $('holidays').append(...items);
+  $('holidays').closest('section').hidden = !items.length;
 }
 
 function visitError(date, time) {
@@ -106,7 +114,9 @@ function updateCard() {
   $('c-day').textContent = date && !isPast ? dayText(date, { weekday: 'long', day: 'numeric', month: 'long' }) : 'Choose a day';
   $('c-note').textContent = isPast ? '' : holidayNote(date, branch);
   $('c-note').hidden = !$('c-note').textContent;
+  $('c-service').hidden = branch !== BRANCHES.mbare || chosen('for').value === 'consultation';
   // Typing 2027 passes through the years 0002, 0020 and 0202, so wait for all four digits before judging the day.
+  if (!date) $('date-error').textContent = '';
   if (date >= '1000') $('date-error').textContent = visitError(date, time);
 }
 
@@ -141,9 +151,15 @@ function setUpDemoButtons() {
   });
 }
 
+function showToday() {
+  showStatuses();
+  if ($('holidays')) showHolidays();
+}
+
 // One script serves all three pages, so each part starts only where its section exists.
 setUpDemoButtons();
-showStatuses();
 setUpCurtains();
-if ($('holidays')) showHolidays();
+showToday();
+// A phone often keeps the page open for hours, so work the times out again when the visitor returns to it.
+document.addEventListener('visibilitychange', showToday);
 if ($('request')) setUpRequest();
