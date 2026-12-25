@@ -212,3 +212,12 @@ input[type=date]{display:block;width:100%;max-width:320px;min-height:54px;paddin
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
 }
+
+/* Older phones only (iPhones before iOS 14.5, Chrome before 87). Newer browsers skip this.
+   Some of them cannot lay out the parts of a button, so the curtain's three lines are stacked as plain blocks. */
+@supports not (inset:0){
+  .curtain{display:block}
+  .curtain span{display:block}
+  .curtain__street{margin-top:8px}
+  .curtain__pull{margin-top:18px}
+}
