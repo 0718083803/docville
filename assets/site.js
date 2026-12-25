@@ -4,6 +4,8 @@ const OPENS = 8;
 const CLOSES = 20;
 const HOLIDAYS_SHOWN = 4;
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+// The smallest possible WebP picture, used only to ask the browser whether it can open one.
+const TINY_WEBP = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
 
 const BRANCHES = {
   mbare: { where: 'Mbare National, No. 2 Sixth Street', cards: 'Debit cards', sameHoursOnHolidays: false },
@@ -141,6 +143,15 @@ function setUpRequest() {
   updateCard();
 }
 
+// iPhones that stopped at iOS 12 or 13 cannot open WebP, so every photo has a JPG twin for them.
+function setUpPhotos() {
+  const test = new Image();
+  test.onerror = () => document.querySelectorAll('img[src$=".webp"]').forEach((photo) => {
+    photo.src = photo.src.replace('.webp', '.jpg');
+  });
+  test.src = TINY_WEBP;
+}
+
 function setUpDemoButtons() {
   const messages = {
     call: 'Demo only. No call was made. On the finished site, this rings the clinic.',
@@ -157,6 +168,7 @@ function showToday() {
 }
 
 // One script serves all three pages, so each part starts only where its section exists.
+setUpPhotos();
 setUpDemoButtons();
 setUpCurtains();
 showToday();
