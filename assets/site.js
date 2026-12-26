@@ -3,6 +3,7 @@ const TOAST_MS = 4000;
 const OPENS = 8;
 const CLOSES = 20;
 const HOLIDAYS_SHOWN = 4;
+const RISING = '.care__grid li, .house__words, .steps li, .faq details, .branch';
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 // The smallest possible WebP picture, used only to ask the browser whether it can open one.
 const TINY_WEBP = 'data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA';
@@ -160,6 +161,45 @@ function setUpDemoButtons() {
   });
 }
 
+// On a phone the menu folds away. Without this script it simply stays open.
+function setUpMenu() {
+  const show = (isOpen) => {
+    $('nav').classList.toggle('is-open', isOpen);
+    $('menu').setAttribute('aria-expanded', String(isOpen));
+  };
+  $('menu').addEventListener('click', () => show($('menu').getAttribute('aria-expanded') !== 'true'));
+  $('nav').addEventListener('click', (event) => { if (event.target.closest('a')) show(false); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || $('menu').getAttribute('aria-expanded') !== 'true') return;
+    show(false);
+    $('menu').focus();
+  });
+}
+
+// The WhatsApp button follows the visitor, but only once the first screen has gone.
+function setUpChat() {
+  const first = document.querySelector('.doors, .intro');
+  const update = () => document.querySelector('.chat').classList.toggle('is-on', first.getBoundingClientRect().bottom < window.innerHeight / 2);
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+}
+
+function setUpRises() {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    // Also show what a link has jumped past, so nothing is blank on the way back up.
+    if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+    entry.target.classList.add('is-in');
+    observer.unobserve(entry.target);
+  }));
+  document.querySelectorAll(RISING).forEach((block) => {
+    if (block.getBoundingClientRect().top < window.innerHeight) return;
+    block.classList.add('rises');
+    observer.observe(block);
+  });
+}
+
 function showToday() {
   showStatuses();
   if ($('holidays')) showHolidays();
@@ -168,6 +208,9 @@ function showToday() {
 // One script serves all three pages, so each part starts only where its section exists.
 setUpPhotos();
 setUpDemoButtons();
+setUpMenu();
+setUpChat();
+setUpRises();
 showToday();
 // A phone often keeps the page open for hours, so work the times out again when the visitor returns to it.
 document.addEventListener('visibilitychange', showToday);

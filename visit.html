@@ -27,19 +27,39 @@
 <a class="skip" href="#main">Skip to content</a>
 <aside class="concept" aria-label="About this page">Design concept by Brandon Sande. Not the official website.</aside>
 
+<section class="facts" aria-label="Opening hours and phone lines">
+  <p>Open 8 am to 8 pm, every day</p>
+  <ul aria-label="Phone lines"><li><button type="button" data-demo="call">0773 417 222</button></li><li><button type="button" data-demo="call">0719 811 432</button></li><li><button type="button" data-demo="call">0780 666 909</button></li></ul>
+</section>
 <header class="top">
   <a class="top__name" href="index.html">DocVille <span>Medical Centre</span></a>
-  <nav aria-label="Main">
+  <button class="top__menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
     <a href="index.html">Home</a>
     <a href="services.html">What we offer</a>
+    <a href="services.html#pay">Paying</a>
+    <a href="index.html#questions">Questions</a>
     <a href="visit.html" aria-current="page">Visit</a>
+    <button class="btn btn--blue" type="button" data-demo="call">Call the clinic</button>
   </nav>
 </header>
 
 <main id="main">
+  <section class="intro" aria-labelledby="visit-title">
+    <div class="rail" aria-hidden="true"></div>
+    <div class="intro__words">
+      <h1 id="visit-title">Come and see a doctor</h1>
+      <p>Choose a branch and a time below, or call us first.</p>
+      <div class="actions">
+        <a class="btn btn--lime" href="#ask">Ask for a visit</a>
+        <a class="btn btn--line" href="#branches">See both branches</a>
+      </div>
+    </div>
+  </section>
+
   <section class="ask" id="ask" aria-labelledby="ask-title">
     <form id="request" autocomplete="off" novalidate>
-      <h1 id="ask-title">Ask for a visit</h1>
+      <h2 id="ask-title">Ask for a visit</h2>
       <fieldset class="pick pick--branch">
         <legend>Which branch?</legend>
           <label><input type="radio" name="branch" value="mbare" checked><span>Mbare National</span></label>
@@ -119,8 +139,8 @@
 
   <section class="lines" id="lines" aria-labelledby="lines-title">
     <div>
-      <h2 id="lines-title">Call the clinic</h2>
-      <p>8 am to 8 pm, every day. Which line rings where: <span class="tbc">[Clinic to confirm]</span></p>
+      <h2 id="lines-title">Need a doctor today?</h2>
+      <p>Call before you come, 8 am to 8 pm. Which line rings where: <span class="tbc">[Clinic to confirm]</span></p>
     </div>
     <ul>
       <li><button type="button" data-demo="call">0773 417 222</button></li>
@@ -131,11 +151,28 @@
 </main>
 
 <footer class="foot">
-  <p class="foot__name">DocVille Medical Centre</p>
-  <p>Mbare National: No. 2 Sixth Street, Harare.</p>
-  <p>Haig Park: No. 5, 58th Crescent, Haig Park, Mabelreign, Harare.</p>
+  <div class="foot__cols">
+    <p class="foot__name">DocVille Medical Centre</p>
+    <nav aria-label="Pages">
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="services.html">What we offer</a><a href="services.html#pay">Paying</a><a href="visit.html">Visit</a>
+    </nav>
+    <nav aria-label="Services">
+      <h2>Come in for</h2>
+      <a href="services.html#consultation">Consultation</a><a href="services.html#emergency">Emergency rooms</a><a href="services.html#ultrasound">Ultrasound scan</a><a href="services.html#laboratory">Laboratory tests</a><a href="services.html#travel">Travel and medical exam</a>
+    </nav>
+    <div>
+      <h2>Branches</h2>
+      <p>Mbare National: No. 2 Sixth Street, Harare.</p>
+      <p>Haig Park: No. 5, 58th Crescent, Haig Park, Mabelreign, Harare.</p>
+    </div>
+  </div>
   <p class="foot__note">Facts come from the clinic’s own board and its two Google listings, checked on 25 December 2026. Photos are free stock images from Unsplash. They do not show this clinic, its staff or its patients.</p>
 </footer>
+
+<button class="chat" type="button" data-demo="whatsapp">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg>WhatsApp
+</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/site.js"></script>

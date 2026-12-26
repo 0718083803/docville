@@ -27,12 +27,20 @@
 <a class="skip" href="#main">Skip to content</a>
 <aside class="concept" aria-label="About this page">Design concept by Brandon Sande. Not the official website.</aside>
 
+<section class="facts" aria-label="Opening hours and phone lines">
+  <p>Open 8 am to 8 pm, every day</p>
+  <ul aria-label="Phone lines"><li><button type="button" data-demo="call">0773 417 222</button></li><li><button type="button" data-demo="call">0719 811 432</button></li><li><button type="button" data-demo="call">0780 666 909</button></li></ul>
+</section>
 <header class="top">
   <a class="top__name" href="index.html">DocVille <span>Medical Centre</span></a>
-  <nav aria-label="Main">
+  <button class="top__menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
     <a href="index.html" aria-current="page">Home</a>
     <a href="services.html">What we offer</a>
+    <a href="services.html#pay">Paying</a>
+    <a href="index.html#questions">Questions</a>
     <a href="visit.html">Visit</a>
+    <button class="btn btn--blue" type="button" data-demo="call">Call the clinic</button>
   </nav>
 </header>
 
@@ -77,20 +85,39 @@
     </article>
   </section>
 
-  <section class="board" aria-labelledby="board-title">
-    <div class="board__words">
-      <h2 id="board-title">What you can come in for</h2>
-      <ul class="board__list">
-        <li><a href="services.html#consultation">Doctor’s consultation</a></li>
-        <li><a href="services.html#emergency">Emergency rooms</a></li>
-        <li><a href="services.html#ultrasound">Ultrasound scan</a></li>
-        <li><a href="services.html#laboratory">Laboratory tests</a></li>
-        <li><a href="services.html#travel">Travel and medical examination</a></li>
-      </ul>
-      <p class="board__aid">Medical aid accepted</p>
-      <p class="board__note">As listed on the board at Haig Park. Mbare National’s list, and which medical aids: <span class="tbc">[Clinic to confirm]</span></p>
+  <section class="care" aria-labelledby="care-title">
+    <div class="care__head">
+      <h2 id="care-title">What you can come in for</h2>
+      <p>As listed on the board at Haig Park. Mbare National’s list: <span class="tbc">[Clinic to confirm]</span></p>
     </div>
-    <img src="assets/photos/consultation.webp" width="1200" height="800" loading="lazy" alt="A hand resting on a wooden desk with a pulse reader on one finger">
+    <ul class="care__grid">
+      <li class="care__main"><a href="services.html#consultation">
+        <img src="assets/photos/consultation.webp" width="1200" height="800" loading="lazy" alt="A hand resting on a wooden desk with a pulse reader on one finger">
+        <span><b>Doctor’s consultation</b><i>At both branches. Appointments are recommended.</i></span>
+      </a></li>
+      <li><a href="services.html#emergency"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M18 6h12v12h12v12H30v12H18V30H6V18h12z"/></svg><b>Emergency rooms</b><i>Open 8&nbsp;am to 8&nbsp;pm</i></a></li>
+      <li><a href="services.html#ultrasound"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M17 5h14v12l-4 6h-6l-4-6zM15 30a13 13 0 0 0 18 0M10 36a20 20 0 0 0 28 0"/></svg><b>Ultrasound scan</b><i>See more</i></a></li>
+      <li><a href="services.html#laboratory"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M15 5h18M19 5v14L8 39a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L29 19V5M14 30h20"/></svg><b>Laboratory tests</b><i>See more</i></a></li>
+      <li><a href="services.html#travel"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M10 5h28v38H10zM17 35h14M24 13a7 7 0 1 0 0 14 7 7 0 1 0 0-14M17 20h14"/></svg><b>Travel and medical examination</b><i>See more</i></a></li>
+    </ul>
+    <p class="care__aid"><b>Medical aid accepted at Haig Park.</b> <a href="services.html#pay">See how you can pay</a></p>
+  </section>
+
+  <section class="house" aria-labelledby="house-title">
+    <figure>
+      <img src="assets/waiting-room.svg" width="720" height="520" loading="lazy" alt="Drawing of a waiting room with a brick fireplace, a television above it, two wall lights and a row of black chairs">
+      <figcaption>[Your waiting room photo here]</figcaption>
+    </figure>
+    <div class="house__words">
+      <h2 id="house-title">Haig Park is a house, with a fireplace in the waiting room.</h2>
+      <p>Look for the brick gateposts, the clipped hedge and the blue and white board.</p>
+      <ul class="ticks">
+        <li>Wheelchair parking, entrance and toilet</li>
+        <li>Open on public holidays</li>
+        <li>Debit and credit cards</li>
+      </ul>
+      <a class="btn btn--edge" href="visit.html#branches">See both branches</a>
+    </div>
   </section>
 
   <section class="days" aria-labelledby="days-title">
@@ -106,23 +133,33 @@
     </ol>
   </section>
 
-  <section class="house" aria-labelledby="house-title">
-    <figure>
-      <img src="assets/waiting-room.svg" width="720" height="520" loading="lazy" alt="Drawing of a waiting room with a brick fireplace, a television above it, two wall lights and a row of black chairs">
-      <figcaption>[Your waiting room photo here]</figcaption>
-    </figure>
-    <div class="house__words">
-      <h2 id="house-title">Haig Park is a house, with a fireplace in the waiting room.</h2>
-      <p>Look for the brick gateposts, the clipped hedge and the blue and white board.</p>
-      <p>Both branches have wheelchair parking, a wheelchair-accessible entrance and an accessible toilet.</p>
-      <a class="btn btn--edge" href="visit.html#branches">See both branches</a>
+  <section class="steps" aria-labelledby="steps-title">
+    <h2 id="steps-title">How a visit works</h2>
+    <div class="rail" aria-hidden="true"></div>
+    <ol>
+      <li><h3>Ask</h3><p>Choose a branch, a reason, a day and a time.</p></li>
+      <li><h3>Hear back</h3><p>Who replies, and how soon: <span class="tbc">[Clinic to confirm]</span></p></li>
+      <li><h3>Come in</h3><p>Any day, 8 am to 8 pm. On public holidays, call Mbare National first.</p></li>
+      <li><h3>Pay</h3><p>Debit cards at both branches. Credit cards at Haig Park.</p></li>
+    </ol>
+    <a class="btn btn--blue" href="visit.html#ask">Ask for a visit</a>
+  </section>
+
+  <section class="faq" id="questions" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions people ask</h2>
+    <div class="faq__list">
+      <details open><summary>Are you open on Sundays?</summary><p>Yes. Both branches are open 8 am to 8 pm, every day of the week.</p></details>
+      <details><summary>Are you open at night?</summary><p>No. Both branches close at 8 pm. Who to call after that: <span class="tbc">[Clinic to confirm]</span></p></details>
+      <details><summary>Do I need an appointment?</summary><p>Appointments are recommended at both branches. Coming without one: <span class="tbc">[Clinic to confirm]</span></p></details>
+      <details><summary>Can I use medical aid?</summary><p>Medical aid is accepted at Haig Park. Which ones, and at Mbare National: <span class="tbc">[Clinic to confirm]</span></p></details>
+      <details><summary>Can I come in a wheelchair?</summary><p>Yes. Both branches have wheelchair parking, a wheelchair-accessible entrance and an accessible toilet.</p></details>
     </div>
   </section>
 
-  <section class="lines" aria-labelledby="lines-title">
+  <section class="lines" id="lines" aria-labelledby="lines-title">
     <div>
-      <h2 id="lines-title">Call before you come</h2>
-      <p>Appointments are recommended at both branches. Which line rings where, and which is on WhatsApp: <span class="tbc">[Clinic to confirm]</span></p>
+      <h2 id="lines-title">Need a doctor today?</h2>
+      <p>Call before you come, 8 am to 8 pm. Which line rings where: <span class="tbc">[Clinic to confirm]</span></p>
     </div>
     <ul>
       <li><button type="button" data-demo="call">0773 417 222</button></li>
@@ -133,11 +170,28 @@
 </main>
 
 <footer class="foot">
-  <p class="foot__name">DocVille Medical Centre</p>
-  <p>Mbare National: No. 2 Sixth Street, Harare.</p>
-  <p>Haig Park: No. 5, 58th Crescent, Haig Park, Mabelreign, Harare.</p>
+  <div class="foot__cols">
+    <p class="foot__name">DocVille Medical Centre</p>
+    <nav aria-label="Pages">
+      <h2>Pages</h2>
+      <a href="index.html">Home</a><a href="services.html">What we offer</a><a href="services.html#pay">Paying</a><a href="visit.html">Visit</a>
+    </nav>
+    <nav aria-label="Services">
+      <h2>Come in for</h2>
+      <a href="services.html#consultation">Consultation</a><a href="services.html#emergency">Emergency rooms</a><a href="services.html#ultrasound">Ultrasound scan</a><a href="services.html#laboratory">Laboratory tests</a><a href="services.html#travel">Travel and medical exam</a>
+    </nav>
+    <div>
+      <h2>Branches</h2>
+      <p>Mbare National: No. 2 Sixth Street, Harare.</p>
+      <p>Haig Park: No. 5, 58th Crescent, Haig Park, Mabelreign, Harare.</p>
+    </div>
+  </div>
   <p class="foot__note">Facts come from the clinic’s own board and its two Google listings, checked on 25 December 2026. Photos are free stock images from Unsplash. They do not show this clinic, its staff or its patients.</p>
 </footer>
+
+<button class="chat" type="button" data-demo="whatsapp">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 4h16v12H10l-5 4v-4H4z"/></svg>WhatsApp
+</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="assets/site.js"></script>
