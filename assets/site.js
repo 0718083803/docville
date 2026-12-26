@@ -65,14 +65,12 @@ function showStatuses() {
   });
 }
 
-function setUpCurtains() {
-  document.querySelectorAll('.curtain').forEach((curtain) => {
-    curtain.addEventListener('click', () => {
-      const isOpen = curtain.closest('.bay').classList.toggle('is-open');
-      curtain.setAttribute('aria-expanded', String(isOpen));
-      curtain.querySelector('.curtain__pull').textContent = isOpen ? 'Close the curtain' : 'Open the curtain';
-    });
-  });
+function openCurtains() {
+  const stage = document.querySelector('.stage');
+  const photo = stage.querySelector('img');
+  const open = () => stage.classList.add('is-ready');
+  if (photo.complete && photo.naturalWidth) open();
+  else photo.addEventListener('load', open);
 }
 
 function showHolidays() {
@@ -170,8 +168,8 @@ function showToday() {
 // One script serves all three pages, so each part starts only where its section exists.
 setUpPhotos();
 setUpDemoButtons();
-setUpCurtains();
 showToday();
 // A phone often keeps the page open for hours, so work the times out again when the visitor returns to it.
 document.addEventListener('visibilitychange', showToday);
+if (document.querySelector('.stage')) openCurtains();
 if ($('request')) setUpRequest();

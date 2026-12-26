@@ -1,4 +1,4 @@
-/* DocVille Medical Centre concept. Idea: one royal-blue curtain for each branch.
+/* DocVille Medical Centre concept. Idea: the royal-blue curtains found in both branches.
    Sizes that grow with the screen are written max(smallest, min(growing, largest)). It equals the newer short form, which iPhones before iOS 13.4 ignore. */
 @font-face{font-family:"Young Serif";src:url(fonts/young-serif-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Hanken Grotesk";src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -47,31 +47,31 @@ img{display:block;max-width:100%}
 .top nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .top nav a:not(:hover):not([aria-current]){text-decoration:none}
 
-/* The curtain rail */
-.ward__words{display:grid;gap:16px;padding:max(18px,min(3vw,40px)) var(--edge) max(24px,min(3vw,40px))}
-.ward__words h1{max-width:13em}
-.ward__words p{font-size:1.1875rem;max-width:36ch}
+/* First screen: two curtains draw back and show the photo. The words sit on the cloth. */
 .rail{position:relative;z-index:2;height:22px;background:radial-gradient(circle at 50% 17px,#8d92a3 0 3.5px,transparent 4px) 0 0/46px 22px,linear-gradient(#fff,#d4d7de 60%,#9ea3b1) 0 0/100% 12px no-repeat}
-.ward__bays{display:grid;background:linear-gradient(var(--floor),var(--floor)) 0 100%/100% 26px no-repeat}
-.bay{position:relative;display:grid;min-height:214px;padding-bottom:18px}
-.bay+.bay{border-top:6px solid var(--wall)}
-.bay__room{position:relative;align-self:center;padding:28px var(--edge) 34px calc(16% + 20px)}
-.bay--right .bay__room{padding:28px calc(16% + 20px) 34px var(--edge)}
-.bay__room>p{margin-top:8px}
-.bay__now{display:flex;align-items:center;font-weight:700}
-.bay__now::before{content:"";flex:none;margin-right:10px;width:12px;height:12px;border:3px solid var(--navy);border-radius:50%}
-.bay__now.is-open::before{background:var(--blue);border-color:var(--blue)}
-.curtain{position:absolute;top:0;right:0;bottom:18px;left:0;z-index:1;display:grid;align-content:center;justify-items:start;gap:8px;width:100%;padding:22px var(--edge);border:0;border-radius:0;background:var(--cloth);color:var(--white);font:600 1.125rem/1.35 var(--body);text-align:left;cursor:pointer;transform-origin:0 0;transform:scaleX(.13);box-shadow:0 10px 0 -4px rgba(20,23,63,.18);transition:transform .7s cubic-bezier(.3,.75,.25,1)}
-.bay--right .curtain{transform-origin:100% 0}
-.curtain span{opacity:0;transition:opacity .15s}
-.curtain__name{font:400 2.5rem/1 var(--head);font-size:max(2.5rem,min(1.6rem + 3.6vw,5rem));letter-spacing:-.015em}
-.curtain__pull{margin-top:10px;color:var(--lime);font-weight:700;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-/* Without the script the curtains stay drawn back, so nothing is ever hidden. */
-.js .bay:not(.is-open) .curtain{transform:none}
-.js .bay:not(.is-open) .curtain span{opacity:1;transition-delay:.3s}
-.js .bay:not(.is-open) .bay__room{visibility:hidden;transition:visibility 0s .7s}
-.js .bay:not(.is-open) .curtain:hover{transform:scaleX(.965)}
-.curtain:focus-visible{outline:4px solid var(--lime);outline-offset:-8px;box-shadow:none}
+.stage{position:relative;background:var(--cloth)}
+/* On a short phone the photo gives way to the headline and the buttons. */
+.stage__view{position:relative;height:max(200px,min(80vw - 40px,100vh - 440px,560px));overflow:hidden}
+.stage__view img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
+/* Each cloth is as wide as it is when closed. Squeezing it also bunches its folds, as a real curtain does. */
+.cloth{position:absolute;top:0;bottom:0;width:52%;background:var(--cloth);animation:draw-back 1.5s .35s cubic-bezier(.3,.75,.25,1) backwards}
+.cloth--left{left:0;transform-origin:0 0;transform:scaleX(.14)}
+.cloth--right{right:0;transform-origin:100% 0;transform:scaleX(.14)}
+/* On a slow connection the curtains would open on an empty box, so they stay closed until the script says the photo is here. */
+.js .stage:not(.is-ready) .cloth{animation-play-state:paused}
+@keyframes draw-back{from{transform:none}}
+.stage__words{position:relative;padding:24px var(--edge) 30px;color:var(--white)}
+.stage__words h1{font-size:max(2.2rem,min(1.2rem + 3.3vw,4.3rem));max-width:9.5em}
+.stage__words p{margin-top:12px;font-size:1.1875rem;max-width:26em}
+.stage__words .actions{margin-top:10px}
+.doors{display:grid}
+.door{padding:26px var(--edge) 32px}
+.door+.door{border-top:2px solid var(--line)}
+.door h2{font-size:max(1.9rem,min(1.2rem + 1.5vw,2.6rem))}
+.door>p{margin-top:6px}
+.status{display:flex;align-items:center;font-weight:700}
+.status::before{content:"";flex:none;margin-right:10px;width:12px;height:12px;border:3px solid var(--navy);border-radius:50%}
+.status.is-open::before{background:var(--blue);border-color:var(--blue)}
 
 .board{display:grid;background:var(--navy);color:var(--white)}
 .board__words{padding:max(48px,min(7vw,96px)) var(--edge)}
@@ -106,6 +106,9 @@ img{display:block;max-width:100%}
 .lines button:hover{color:var(--blue);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 
 /* What we offer: five bays on one rail */
+.ward__words{display:grid;gap:16px;padding:max(18px,min(3vw,40px)) var(--edge) max(24px,min(3vw,40px))}
+.ward__words h1{max-width:13em}
+.ward__words p{font-size:1.1875rem;max-width:36ch}
 .stalls{display:grid;background:var(--white)}
 .stall{position:relative;display:grid;grid-template-rows:auto 1fr;padding-left:34px;scroll-margin-top:12px}
 .stall::before{content:"";position:absolute;top:0;bottom:0;left:0;width:34px;background:var(--cloth);background-size:100% 100%,11px 100%}
@@ -157,7 +160,7 @@ input[type=date]{display:block;width:100%;max-width:320px;min-height:54px;paddin
 .branch{display:grid;align-content:start;background:var(--white);scroll-margin-top:12px}
 .branch .photo{min-height:210px;background:#e9e2d2}
 .branch__words{padding:26px 22px 30px}
-.branch .bay__now{margin-top:10px}
+.branch .status{margin-top:10px}
 .branch dl{margin:18px 0 24px}
 
 .foot{padding:44px var(--edge) 56px;background:var(--blue-deep);color:var(--white)}
@@ -168,26 +171,30 @@ input[type=date]{display:block;width:100%;max-width:320px;min-height:54px;paddin
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
 
 @media (max-width:639px){
-  .bay__room .actions,.card .actions{margin-right:0}
-  .bay__room .btn,.card .btn{width:100%;margin-right:0}
-  .js .bay:not(.is-open) .bay__room{display:none}
+  .card .actions{margin-right:0}
+  .card .btn{width:100%;margin-right:0}
 }
 @media (min-width:640px){
+  .doors{grid-template-columns:1fr 1fr}
+  .door+.door{border-top:0;border-left:2px solid var(--line)}
   .days__list{grid-template-columns:repeat(4,1fr);gap:0 22px;border-bottom:0}
   .days__list li{display:block;padding:16px 0 0}
   .days__list b{display:block;margin-bottom:10px;font-size:max(1.9rem,min(1rem + 2.4vw,3rem))}
   .days__list span,.days__list i{display:block}
 }
+/* Wide screens and phones held sideways: the words sit on the left curtain, beside the photo. They set the height, so large text never spills off the cloth. */
+@media (min-width:860px),(min-width:640px) and (orientation:landscape){
+  .stage__view{position:absolute;top:22px;right:0;bottom:0;left:0;height:auto}
+  .stage__view img{position:absolute;top:0;left:43%;width:53%}
+  .cloth--left{width:62%;transform:scaleX(.7)}
+  .cloth--right{width:44%;transform:scaleX(.1)}
+  .stage__words{display:grid;align-content:center;width:43%;padding:20px 12px 24px var(--edge)}
+  .stage__words h1{font-size:min(1.2rem + 3.3vw,5vw,4.3rem)}
+}
 @media (min-width:860px){
+  /* Leaves room for the branches underneath on most laptops. */
+  .stage__words{min-height:max(420px,min(39vw,100vh - 270px,680px))}
   .ward__words{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:end;gap:48px}
-  .ward__bays{grid-template-columns:1fr 1fr}
-  .bay{min-height:max(380px,min(100vh - 420px,520px));background:url(couch.svg) calc(100% - 28px) calc(100% - 20px)/min(210px,34%) no-repeat}
-  .bay--right{background-position:24px calc(100% - 20px)}
-  .bay+.bay{border-top:0;border-left:8px solid var(--wall)}
-  .bay__room{align-self:start;padding:max(28px,min(3.4vw,52px)) var(--edge) 34px calc(13% + 36px)}
-  .bay--right .bay__room{padding:max(28px,min(3.4vw,52px)) calc(13% + 36px) 34px 40px}
-  .curtain{align-content:end;padding-bottom:54px}
-  .bay--right .curtain{padding-left:40px}
   .board{grid-template-columns:7fr 5fr}
   .board img{max-height:none}
   .days{gap:48px}
@@ -204,20 +211,15 @@ input[type=date]{display:block;width:100%;max-width:320px;min-height:54px;paddin
 }
 @media (min-width:640px) and (max-width:1099px){.stalls{grid-template-columns:1fr 1fr}.stall:last-child{grid-column:1/-1}}
 @media (min-width:1100px){
+  .door{display:grid;grid-template-columns:1fr auto;align-content:start;gap:0 28px}
+  .door>*{grid-column:1}
+  .door .actions{grid-column:2;grid-row:1/6;flex-direction:column;margin-top:-6px}
   .stalls{grid-template-columns:repeat(5,1fr)}
   .stall>img,.stall>.photo{height:250px}
   .stall h2{min-height:3.2em;font-size:1.6rem}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{transition:none!important}
-}
-
-/* Older phones only (iPhones before iOS 14.5, Chrome before 87). Newer browsers skip this.
-   Some of them cannot lay out the parts of a button, so the curtain's three lines are stacked as plain blocks. */
-@supports not (inset:0){
-  .curtain{display:block}
-  .curtain span{display:block}
-  .curtain__street{margin-top:8px}
-  .curtain__pull{margin-top:18px}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .stage:not(.is-ready) .cloth{transform:none}
 }
